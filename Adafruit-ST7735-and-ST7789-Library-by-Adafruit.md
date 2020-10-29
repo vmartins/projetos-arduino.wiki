@@ -1,5 +1,5 @@
-### Adafruit ST7735
-#### Sistema de Coordenadas
+# Adafruit ST7735
+## Sistema de Coordenadas
 Os blocos que constituem uma imagem digital são endereçados por suas coordenadas horizontal (X) e vertical (Y). O sistema de coordenadas coloca a origem (0,0) no canto superior esquerdo, com X positivo aumentando para a direita e Y positivo aumentando para baixo.
 
 ![Coordenadas](./img/coordenadas.png)
@@ -23,13 +23,13 @@ ST77XX_MAGENTA | 0xF81F
 ST77XX_YELLOW  | 0xFFE0
 ST77XX_WHITE   | 0xFFFF
 
-#### Funções
-##### Desenho de pixels (pontos)
+## Funções
+### Pontos (pixels)
 ```
 void drawPixel(uint16_t x, uint16_t y, uint16_t cor);
 ```
 
-##### Desenho de linhas
+### Linhas
 ```
 void drawLine(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, uint16_t cor);
 ```
@@ -43,7 +43,7 @@ void drawFastVLine(uint16_t x, uint16_t y, uint16_t comprimento, uint16_t cor);
 void drawFastHLine(uint8_t x, uint8_t y, uint8_t comprimento, uint16_t cor);
 ```
 
-##### Retângulos
+### Retângulos
 Retângulos e quadrados podem ser desenhados e preenchidos usando os procedimentos a seguir. Cada um aceita um par de **X**,**Y** para o canto superior esquerdo do retângulo, uma **largura**, uma **altura** e uma **cor**. 
 A função ```drawRect()``` renderiza apenas o quadro (contorno) do retângulo - o interior não é afetado - enquanto ```fillRect()``` preenche toda a área com uma determinada cor:
 ```
@@ -55,7 +55,7 @@ void fillRect(uint16_t x, uint16_t y, uint16_t largura, uint16_t altura, uint16_
 
 ![Retângulos](./img/quadrado.png)
 
-##### Círculos
+### Círculos
 Da mesma forma, para círculos, você pode desenhar e preencher. Cada função aceita um par **X**,**Y** para o ponto central, um **raio** em pixels e uma **cor**:
 ```
 void drawCircle(uint16_t x, uint16_t y, uint16_t raio, uint16_t cor);
@@ -66,7 +66,7 @@ void fillCircle(uint16_t x, uint16_t y, uint16_t raio, uint16_t cor);
 
 ![Cículo](./img/circulo.png)
 
-##### Retângulos arredondados
+### Retângulos arredondados
 Para retângulos com cantos arredondados, as funções de desenho e preenchimento estão novamente disponíveis. Cada um começa com um **X**, **Y**, **largura** e **altura** (assim como retângulos normais), então há um **raio** de canto (em pixels) e finalmente o valor da **cor**:
 ```
 void drawRoundRect(uint16_t x, uint16_t y, uint16_t largura, uint16_t altura, uint16_t raio, uint16_t cor);
@@ -76,7 +76,7 @@ void fillRoundRect(uint16_t x, uint16_t y, uint16_t largura, uint16_t altura, ui
 ```
 ![Retângulo Arredondado](./img/retangulo-arredondado.png)
 
-##### Triângulos
+### Triângulos
 Com os triângulos, mais uma vez, existem as funções desenhar e preencher. Cada um requer sete parâmetros completos: as coordenadas **X** e **Y** para **três pontos** de canto que definem o triângulo, seguidas por uma **cor**:
 ```
 void drawTriangle(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, uint16_t x2, uint16_t y2, uint16_t cor);
@@ -86,7 +86,7 @@ void fillTriangle(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, uint16_t x
 ```
 ![Triângulo](./img/triangulo.png)
 
-##### Caracteres e Texto
+### Caracteres e Texto
 Existem dois procedimentos básicos de desenho de strings para adicionar texto. O primeiro é apenas para um único caractere. Você pode colocar este caractere em qualquer local e com qualquer cor. Há apenas uma fonte (para economizar espaço) e deve ter 5x8 pixels, mas um parâmetro opcional de tamanho pode ser passado, o que dimensiona a fonte por esse fator (por exemplo, tamanho = 2 renderizará o texto em 10x16 pixels por caractere). É um pouco limitado, mas ter apenas uma única fonte ajuda a manter o programa com um tamanho pequeno.
 ```
 void drawChar(uint16_t x, uint16_t y, char caractere, uint16_t cor, uint16_t cordefundo, uint8_t tamanho);
@@ -109,7 +109,7 @@ Depois de configurar tudo, você pode usar ```print()``` ou ```println()``` - ex
 
 Por padrão, longas linhas de texto são definidas para "quebrar" automaticamente de volta para a coluna mais à esquerda. Para substituir esse comportamento  (para que o texto saia do lado direito da tela - útil para efeitos de letreiro de rolagem), use ```setTextWrap(false)```. O comportamento normal da quebra é restaurado com ```setTextWrap(true)```.
 
-##### Bitmaps
+### Bitmaps
 Você pode desenhar pequenos bitmaps monocromáticos (cor única), bons para sprites e outras mini-animações ou ícones:
 ```
 void drawBitmap(int16_t x, int16_t y, uint8_t *bitmap, int16_t l, int16_t a, uint16_t cor);
@@ -121,13 +121,13 @@ Os dados de bitmap devem estar localizados na memória do programa usando a dire
 
 Aqui está uma ferramenta online útil para gerar bitmap: http://javl.github.io/image2cpp/
 
-##### Limpar ou preencher a tela
+### Limpar ou preencher a tela
 A função ```fillScreen()``` definirá a exibição inteira para uma determinada cor, apagando qualquer conteúdo existente:
 ```
 void fillScreen(uint16_t cor);
 ```
 
-##### Girando a tela
+### Girando a tela
 Você também pode girar seu desenho. Observe que isso não girará o que você já desenhou, mas mudará o sistema de coordenadas para qualquer novo desenho. Isso pode ser muito útil se você tiver que virar a placa ou a tela de lado ou de cabeça para baixo para caber em um gabinete específico. Na maioria dos casos, isso só precisa ser feito uma vez, dentro de ```setup()```.
 
 Só podemos girar 0, 90, 180 ou 270 graus - qualquer outra coisa não é possível no hardware e é muito difícil para um Arduino calcular no software.
