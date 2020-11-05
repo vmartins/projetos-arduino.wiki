@@ -1,5 +1,4 @@
-# LedControl
-LedControl é uma biblioteca para os drivers de display LED MAX7221 e MAX7219. Apenas alguns componentes são necessários para controlar 64 Leds ou um display de 7 segmentos.
+# DHT
 
 ## Funções
 ### Temperatura
